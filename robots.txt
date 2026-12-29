@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://masonfreitasdev.github.io/freitas-racing/sitemap.xml
+Sitemap: https://masonfreitasdev.github.io/sitemap.xml
