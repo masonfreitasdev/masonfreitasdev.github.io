@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://masonfreitasdev.github.io/sitemap.xml
+Sitemap: https://masonfreitasdev.github.io/shorehost/sitemap.xml
