@@ -1,35 +1,35 @@
-# ShoreHost backend (PM2 starter)
+# ShoreHost backend
 
-This folder is the first backend component for ShoreHost. GitHub Pages remains the static dashboard; it cannot run bots or PM2.
+The backend is the ShoreHost API starter. PM2 supervises the API process only; it is not a security boundary for customer workloads.
 
-## What is included
+## Current status
 
-- PM2 supervises the ShoreHost API process using `ecosystem.config.cjs`.
-- `src/process-manager.js` provides programmatic start, restart, stop, and status methods for bot processes.
-- Each managed bot is configured for automatic restart after an unexpected exit, with a 3-second delay, exponential backoff, a five-restart stability limit, and a 256 MB memory restart threshold.
 - The API exposes a basic `/health` endpoint.
+- The PM2 customer-process adapter is deliberately disabled. Do not re-enable direct PM2 execution of customer code.
+- The isolated runner directory contains the initial container policy, a non-root Node.js workload image, and CI checks. It is a foundation, not a running container orchestrator.
+- GitHub Pages remains a static dashboard and cannot run bots or store secrets securely.
 
-## Run on a persistent Node.js host
+## Run the API on a persistent Node.js host
 
 Use Node.js 20 or newer. From this directory:
 
 ```bash
 npm install
+npm start
+```
+
+For PM2 supervision of the API:
+
+```bash
 npx pm2-runtime ecosystem.config.cjs
 ```
 
-For local PM2 daemon management instead:
+## Customer workload security
 
-```bash
-npx pm2 start ecosystem.config.cjs
-npx pm2 status
-npx pm2 logs shorehost-api
-```
+Customer code must not run inside the API process or as an ordinary PM2 child process. The intended design is a separate, private runner controller that creates one restricted container per project. Review [runner/README.md](../runner/README.md) and [runner/policy.json](../runner/policy.json).
 
-The bot process manager expects checked-out project folders under `backend/apps/<project-id>/` by default. Set `BOT_APPS_ROOT` to a different absolute directory on the runner host if needed. Call `startBot({ id, entryFile, env })` only from authenticated backend code.
+The initial policy disables networking. This is intentional: Discord bots need outbound connectivity, but unrestricted egress would expose the host and internal services to abuse and SSRF. Controlled outbound egress must be implemented and tested before bot networking is enabled.
 
-## Important security boundary
+Do not expose the container runtime socket, runner controller, or process-management interface to the public internet. Do not mount the host's runtime socket into customer containers. Never place tokens in image layers, source archives, logs, or browser responses.
 
-This is an integration starter, not a public multi-tenant execution service. PM2 restarts processes; it does not sandbox customer code. Before accepting public user repositories, run each customer's code in a separate container or similarly isolated runtime with CPU, memory, filesystem, network, and time limits. Do not run untrusted bot code under the ShoreHost API account. Add authentication, authorization, per-user quotas, secret encryption/host-managed secrets, and log redaction before exposing process controls. Never store bot tokens in Git or return secret values to the browser.
-
-A failed build or invalid configuration should be marked as a deployment failure rather than restarted repeatedly. PM2 auto-restart is for a process that exits unexpectedly after a successful start.
+The backend is not production-ready for public bot hosting. A dedicated runner host, authenticated job flow, isolated build pipeline, secrets manager, quotas, egress controls, cleanup, and security review are still required.

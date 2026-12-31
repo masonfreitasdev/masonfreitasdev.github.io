@@ -1,22 +1,27 @@
 # ShoreHost
 
-ShoreHost is a bot-hosting project with a static web control panel and a separate Node.js backend/runner.
+ShoreHost is a bot-hosting project with a static web control panel and a separate Node.js API. The isolated runner is under development; public bot execution is not available.
 
 ## Repository layout
 
 ```text
 shorehost/
 ├── index.html
-├── panel/index.html           # GitHub Pages dashboard preview
-├── .github/workflows/         # Automated security and syntax checks
-├── .github/dependabot.yml     # Weekly dependency update proposals
-├── SECURITY.md                # Security policy and launch requirements
-└── backend/
-    ├── package.json
-    ├── ecosystem.config.cjs   # PM2 configuration for the API
-    ├── src/server.js           # Backend health endpoint
-    ├── src/process-manager.js  # PM2 bot process controls
-    └── README.md               # Backend setup and security notes
+├── panel/index.html
+├── .github/workflows/
+├── .github/dependabot.yml
+├── SECURITY.md
+├── backend/
+│   ├── package.json
+│   ├── ecosystem.config.cjs
+│   ├── src/server.js
+│   ├── src/process-manager.js
+│   └── README.md
+└── runner/
+    ├── README.md
+    ├── policy.json
+    ├── validate-policy.js
+    └── images/node22/Dockerfile
 ```
 
 ## Dashboard
@@ -25,21 +30,19 @@ https://masonfreitasdev.github.io/shorehost/panel/
 
 GitHub Pages serves only the dashboard. It cannot execute Node.js bots, keep a process alive, or securely store bot tokens.
 
-## Automatic restarts with PM2
+## Runner security foundation
 
-The backend includes PM2 integration. Bot processes started through `backend/src/process-manager.js` are configured to restart after unexpected exits, with a 3-second delay, exponential backoff, a five-restart limit, and a memory restart threshold. The ShoreHost API itself is also configured to be supervised by PM2.
+The runner foundation defines a fail-closed container policy: non-root workloads, read-only root filesystem, dropped Linux capabilities, no privileged mode, resource limits, and networking disabled by default. CI validates the core policy so unsafe settings cannot be changed accidentally.
 
-See [backend/README.md](backend/README.md) for installation and run commands. The backend must be deployed to a persistent Node.js host; adding PM2 to this GitHub repository does not start it automatically.
+Direct PM2 execution of customer bots has been disabled. PM2 is retained only to supervise the ShoreHost API. See [runner/README.md](runner/README.md) and [backend/README.md](backend/README.md).
 
-## Security protections added
+**This is not yet a live or production-ready runner.** A dedicated rootless container host, isolated build pipeline, private controller, controlled outbound egress, authentication, authorization, secret management, quotas, cleanup, and security review are still required. Do not accept public customer workloads yet.
 
-- `.gitignore` excludes environment files, private keys, runtime data, and deployed customer bot folders.
-- `SECURITY.md` documents safe vulnerability reporting, secret handling, and the controls required before public bot execution.
-- GitHub Actions checks backend JavaScript syntax and audits production dependencies on pushes, pull requests, and a weekly schedule.
-- Dependabot proposes weekly updates for npm dependencies and GitHub Actions.
+## Security protections
 
-See [SECURITY.md](SECURITY.md) before deploying the backend.
+- `.gitignore` excludes environment files, private keys, runtime data, and customer bot folders.
+- `SECURITY.md` documents vulnerability reporting, secret handling, and launch requirements.
+- GitHub Actions checks backend syntax, runner policy, and production dependencies.
+- Dependabot proposes dependency and GitHub Actions updates.
 
-## Important launch limitation
-
-The PM2 integration is a starter, not a secure public multi-tenant runner. PM2 is not a sandbox. Before running code from public users, isolate each project in its own container/runtime with resource limits, and add authentication, authorization, encrypted or host-managed secrets, and log redaction. Never commit Discord bot tokens, OAuth secrets, or `.env` files. The dashboard is not a live hosting service until a secure backend and runner are deployed.
+Never commit Discord bot tokens, OAuth secrets, API keys, or `.env` files.
