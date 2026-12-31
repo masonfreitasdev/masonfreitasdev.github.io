@@ -1,32 +1,40 @@
 # ShoreHost
 
-A lightweight bot-hosting dashboard project.
+ShoreHost is a bot-hosting project with a web control panel and a planned server-side runner. The repository is organized so the public dashboard stays separate from the private bot-running backend.
+
+## Repository layout
+
+```text
+shorehost/
+├── index.html          # GitHub Pages entry point; forwards to the dashboard
+├── robots.txt          # Search crawler rules for ShoreHost
+├── README.md           # Project overview and setup notes
+├── .gitignore          # Excludes local dependencies and secret files
+└── panel/
+    └── index.html     # ShoreHost responsive dashboard preview
+```
 
 ## Dashboard
 
-The first frontend is in `panel/index.html`. It is a static HTML/CSS/JS dashboard preview with:
-- Project cards and an add-project dialog
-- Node.js 22 runtime display
-- Deployment activity and demo console logs
-- Responsive dark UI
+Open `panel/index.html` locally or use GitHub Pages:
 
-## Preview with GitHub Pages
+https://masonfreitasdev.github.io/shorehost/panel/
 
-If GitHub Pages is enabled for this repository and serves the `main` branch from the root, open:
+Current UI includes project cards, an add-project modal, Node.js runtime display, demo activity/logs, and deployment buttons. These are frontend preview interactions only; no bot process is launched yet.
 
-`https://masonfreitasdev.github.io/shorehost/panel/`
+## Backend still required
 
-If Pages is not enabled, go to **Settings → Pages** and configure the deployment source. Keep the root `index.html` intact; it currently redirects to Freitas Racing.
+GitHub Pages is static hosting and cannot run Node.js Discord bots. A separate backend/worker will be needed to:
+- Pull a selected Git repository and branch
+- Install dependencies and start the configured app
+- Start, stop, restart, and monitor processes
+- Return live status and logs
+- Store bot tokens and other environment secrets securely on the server
 
-## Important: frontend vs. hosting engine
+**Never commit Discord bot tokens, OAuth secrets, or `.env` files.** Normal bot hosting does not require an AI API key. Free backend providers may have sleep, usage, or uptime restrictions.
 
-GitHub Pages only serves static files. It cannot run Discord bots or Node.js processes. The dashboard's deploy buttons are demo actions until a separate backend/worker is built and connected.
+## Development
 
-The planned backend needs to securely:
-- Pull a selected GitHub repo/branch
-- Install dependencies and run the configured startup file
-- Start, stop, restart and monitor a process
-- Stream logs and report status
-- Store environment secrets server-side (never commit Discord bot tokens or OAuth secrets)
-
-No AI API key is needed for normal bot hosting. A real backend host/VM is required for 24/7 execution; free-tier uptime and capacity depend on provider limits.
+- Dashboard runtime display: Node.js 22 / npm
+- Frontend: HTML, CSS, and browser JavaScript
+- Backend: not connected yet
