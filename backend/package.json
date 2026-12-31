@@ -2,12 +2,12 @@
   "name": "shorehost-backend",
   "version": "0.1.0",
   "private": true,
-  "description": "ShoreHost API and PM2 process manager",
+  "description": "ShoreHost API and isolated runner foundation",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "start:pm2": "pm2-runtime ecosystem.config.cjs",
-    "check": "node --check src/server.js && node --check src/process-manager.js && node --check ecosystem.config.cjs",
+    "check": "node --check src/server.js && node --check src/process-manager.js && node --check ecosystem.config.cjs && node ../runner/validate-policy.js",
     "audit": "npm audit --omit=dev --audit-level=high"
   },
   "engines": {
