@@ -8,6 +8,16 @@ coverage/
 .env
 .env.*
 !.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Customer bot projects and runtime data (never commit deployed workloads)
+backend/apps/
+backend/data/
+backend/runtime/
 
 # Logs and runtime files
 *.log
