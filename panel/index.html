@@ -15,6 +15,97 @@
 @media(max-width:1050px){.sidebar{width:218px}.main{margin-left:218px;padding-inline:25px}.stats{grid-template-columns:repeat(2,1fr)}.contentgrid{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr;gap:15px}.rightcol .card{height:100%}}
 @media(max-width:700px){.sidebar{position:relative;width:auto;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 11px}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow-x:auto;gap:4px}.nav a{white-space:nowrap;padding:8px 10px;font-size:11px}.nav a svg{width:15px;height:15px}.main{margin:0;padding:22px 15px 35px}.topbar{margin-bottom:24px}.heading{align-items:flex-start;flex-direction:column}.heading .btn{width:100%}.stats{gap:9px}.stat{padding:14px}.statvalue{font-size:23px}.rightcol{display:block}.rightcol .card{margin-top:15px}.project{flex-wrap:wrap}.projectactions{margin-left:auto}.status{margin-left:auto}.footer{flex-direction:column}.userpill span{display:none}}
 @media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.quickgrid{grid-template-columns:1fr}.projectactions{width:100%;margin-left:56px}.projectactions .btn{flex:1}}
+
+/* ShoreHost PBR-inspired material system */
+:root{
+ --bg:#070b11;--surface:#111923;--surface2:#172331;--surface3:#202f40;
+ --line:#344454;--text:#edf5ff;--muted:#91a1b3;--blue:#69baff;--cyan:#67e4e2;
+ --metal-edge:#71869a;--radius:16px
+}
+body{
+ background:
+  radial-gradient(ellipse at 78% -12%,rgba(66,153,221,.22),transparent 39%),
+  radial-gradient(ellipse at 8% 42%,rgba(29,74,111,.12),transparent 45%),
+  repeating-linear-gradient(118deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),
+  linear-gradient(145deg,#080d14,#0b1119 48%,#070b11);
+}
+.sidebar{
+ background:
+  linear-gradient(115deg,rgba(255,255,255,.055),transparent 23%,rgba(0,0,0,.12) 70%),
+  repeating-linear-gradient(92deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+  linear-gradient(160deg,#151e28,#090f17 72%);
+ border-right:1px solid #405164;
+ box-shadow:inset -1px 0 rgba(255,255,255,.06),12px 0 35px rgba(0,0,0,.18);
+}
+.brandmark{
+ background:linear-gradient(145deg,#e2f3ff 0%,#72c3ff 22%,#2778b9 55%,#16405f 100%);
+ border:1px solid rgba(225,245,255,.55);
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.55),0 7px 24px #45b5e544,0 1px 3px #000;
+}
+.connection,.card,.stat,.project,.dialog,.cookie-banner{
+ position:relative;
+ background:
+  linear-gradient(135deg,rgba(255,255,255,.075),transparent 28%,rgba(0,0,0,.12) 82%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 1px,transparent 1px 5px),
+  linear-gradient(145deg,#192533,#101822 68%,#0d141d);
+ border-color:#3a4d60;
+ box-shadow:inset 0 1px rgba(255,255,255,.09),inset 0 -1px rgba(0,0,0,.38),0 12px 30px rgba(0,0,0,.18);
+}
+.stat{
+ background:
+  radial-gradient(ellipse at 88% 0%,rgba(110,183,238,.12),transparent 48%),
+  linear-gradient(135deg,rgba(255,255,255,.07),transparent 32%),
+  linear-gradient(145deg,#1b2938,#101822 72%);
+}
+.project{
+ background:
+  linear-gradient(105deg,rgba(255,255,255,.065),transparent 35%),
+  linear-gradient(110deg,#1b2b3b,#111b27);
+}
+.projecticon,.staticon,.quickicon,.eventicon{
+ background:linear-gradient(145deg,#31516d,#172a3c 65%,#101b27);
+ border:1px solid #47637c;
+ box-shadow:inset 0 1px rgba(255,255,255,.2),0 3px 8px rgba(0,0,0,.22);
+}
+.btn{
+ background:linear-gradient(160deg,#26394c,#172434 72%);
+ border-color:#50657a;
+ box-shadow:inset 0 1px rgba(255,255,255,.12),inset 0 -1px rgba(0,0,0,.35),0 3px 8px rgba(0,0,0,.16);
+}
+.btn.primary{
+ background:linear-gradient(155deg,#c5eaff 0%,#70c4ff 24%,#318acb 70%,#1d5d8c 100%);
+ border:1px solid #9ddaff;
+ color:#061522;
+ text-shadow:0 1px rgba(255,255,255,.32);
+ box-shadow:inset 0 1px rgba(255,255,255,.7),inset 0 -2px rgba(0,35,65,.24),0 7px 22px #398ed344;
+}
+.nav a.active{
+ background:linear-gradient(100deg,rgba(89,164,219,.25),rgba(26,44,62,.9));
+ box-shadow:inset 2px 0 #7cc8ff,inset 0 1px rgba(255,255,255,.08);
+}
+.nav a:hover,.quick:hover{
+ background:linear-gradient(120deg,#24384b,#172737);
+ border-color:#526d86;
+}
+.dialog{background:linear-gradient(145deg,#202e3d,#111a25 72%);border-color:#526a80}
+.console{
+ background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
+  linear-gradient(145deg,#080e15,#0d1620);
+ border-color:#35485c;
+ box-shadow:inset 0 2px 12px rgba(0,0,0,.42);
+}
+.cookie-banner{
+ background:
+  linear-gradient(120deg,rgba(255,255,255,.08),transparent 40%),
+  linear-gradient(145deg,#1b2a39,#101923);
+}
+.footer{color:#8093a8}
+@media(prefers-reduced-motion:no-preference){
+ .card,.stat,.project,.btn,.quick{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+ .card:hover,.stat:hover{border-color:#536b82;box-shadow:inset 0 1px rgba(255,255,255,.1),0 16px 36px rgba(0,0,0,.25)}
+}
+
 </style>
 </head>
 <body>
