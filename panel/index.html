@@ -106,6 +106,131 @@ body{
  .card:hover,.stat:hover{border-color:#536b82;box-shadow:inset 0 1px rgba(255,255,255,.1),0 16px 36px rgba(0,0,0,.25)}
 }
 
+
+/* ShoreHost UI refinement — restrained, product-first styling */
+:root{
+ --bg:#0b0f14;--surface:#111820;--surface2:#151e28;--surface3:#1b2733;
+ --line:#263442;--text:#e7edf4;--muted:#8b98a7;--blue:#78b9ef;--cyan:#70d5d0;
+ --radius:10px
+}
+body{
+ background:#0b0f14;
+ color:var(--text);
+ letter-spacing:0;
+}
+.sidebar{
+ background:#0d131a;
+ border-right:1px solid #202c38;
+ box-shadow:none;
+ backdrop-filter:none;
+}
+.brand{font-size:17px;letter-spacing:-.35px;padding-bottom:27px}
+.brandmark{
+ border-radius:9px;background:#18334a;color:#c6e8ff;
+ border:1px solid #31536f;box-shadow:none
+}
+.navlabel{color:#657587;font-size:9px;letter-spacing:1.25px}
+.nav{gap:2px}
+.nav a{border-radius:7px;padding:9px 10px;color:#9aa8b7}
+.nav a.active{
+ background:#182634;color:#e5f2ff;
+ box-shadow:inset 2px 0 #72b9ed
+}
+.nav a:hover{background:#151f29;color:#eaf2fa}
+.connection{
+ background:#121b24;border:1px solid #2a3947;border-radius:9px;
+ box-shadow:none
+}
+.main{padding-top:27px}
+.topbar{margin-bottom:28px}
+.iconbtn,.userpill{
+ background:#111922;border-color:#293744;border-radius:8px;box-shadow:none
+}
+.heading h1{font-size:32px;letter-spacing:-1.15px;font-weight:720}
+.heading h1 span{color:#78b9ef!important}
+.heading p{font-size:12px;color:#9aa7b5}
+.eyebrow{color:#8ba0b4;font-size:9px;letter-spacing:1.35px}
+.btn{
+ border:1px solid #344657;border-radius:8px;
+ background:#17232e;color:#dce7f1;
+ box-shadow:none;transform:none
+}
+.btn:hover{
+ transform:none;background:#1d2b38;border-color:#52697d
+}
+.btn.primary{
+ color:#07131e;background:#8bc8f3;border:1px solid #9bd2f6;
+ box-shadow:none;text-shadow:none
+}
+.btn.primary:hover{filter:none;background:#a1d5f7}
+.stat,.card,.project,.dialog,.cookie-banner,.connection{
+ background:#111922;border:1px solid #263542;
+ box-shadow:none
+}
+.stat{border-radius:10px;padding:16px 17px}
+.stat:after{display:none}
+.stathead{color:#a3afbc;font-size:10px}
+.staticon,.projecticon,.quickicon,.eventicon{
+ background:#192b3a;border:1px solid #2b455b;
+ color:#9bcdf2;box-shadow:none;border-radius:8px
+}
+.statvalue{font-size:25px;font-weight:700;letter-spacing:-.7px}
+.statfoot{color:#8291a1}
+.card{border-radius:11px;padding:18px}
+.cardhead{margin-bottom:15px}
+.cardhead h2{font-size:13px;font-weight:700}
+.sub{font-size:10px;color:#8392a2}
+.project{
+ border-radius:9px;padding:13px;background:#141f2a;
+ border-color:#293a49;margin-bottom:8px
+}
+.projecticon{width:39px;height:39px}
+.projectname{font-size:11px}
+.projectmeta{font-size:10px;color:#8998a8}
+.status{
+ border-radius:6px;padding:4px 7px;
+ background:#29251c;border-color:#49402d;color:#e0bd82
+}
+.quickgrid{gap:8px}
+.quick{
+ border-radius:8px;padding:10px;background:#141e28;
+ border-color:#2a3947;box-shadow:none
+}
+.quick:hover{background:#192735;border-color:#40576c}
+.quick strong{font-size:10px}
+.notice{
+ border-radius:8px;background:#142231;border-color:#2b4256;
+ color:#a9bfd3
+}
+.notice strong{color:#dceaf6}
+.console{
+ background:#0b1118;border:1px solid #253442;border-radius:8px;
+ box-shadow:none
+}
+.event{border-color:#25313d}
+.eventicon{border-radius:7px}
+.footer{color:#778797;font-size:10px}
+.legal-links a,.legal-links button{color:#9bbbd6}
+.dialog{
+ border-radius:12px;background:#111922;border-color:#344655;
+ box-shadow:0 22px 65px #0009
+}
+.field input,.field select{
+ background:#0c131a;border-color:#2c3b49;border-radius:7px
+}
+.cookie-banner{
+ border-radius:10px;background:#111922;border-color:#344655;
+ box-shadow:0 16px 45px #0009
+}
+.toast{
+ border-radius:8px;background:#172431;border-color:#344b60;
+ box-shadow:0 8px 28px #0007
+}
+@media(max-width:700px){
+ .sidebar{background:#0d131a;border-bottom:1px solid #202c38}
+ .heading h1{font-size:28px}
+}
+
 </style>
 </head>
 <body>
