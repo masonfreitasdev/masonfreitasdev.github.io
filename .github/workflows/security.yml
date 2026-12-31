@@ -25,10 +25,10 @@ jobs:
         working-directory: backend
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -39,10 +39,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Check JavaScript syntax
-        run: |
-          node --check src/server.js
-          node --check src/process-manager.js
-          node --check ecosystem.config.cjs
+        run: npm run check
 
       - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=high
+        run: npm run audit
