@@ -1,9 +1,0 @@
-{
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "shorehost-control-plane",
-  "main": "src/index.js",
-  "compatibility_date": "2026-12-31",
-  "observability": {
-    "enabled": true
-  }
-}
