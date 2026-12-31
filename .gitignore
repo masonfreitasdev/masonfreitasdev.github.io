@@ -1,0 +1,21 @@
+# Node dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs and runtime files
+*.log
+logs/
+tmp/
+temp/
+
+# OS/editor files
+.DS_Store
+.vscode/
+.idea/
