@@ -1,40 +1,33 @@
 # ShoreHost
 
-ShoreHost is a bot-hosting project with a web control panel and a planned server-side runner. The repository is organized so the public dashboard stays separate from the private bot-running backend.
+ShoreHost is a bot-hosting project with a static web control panel and a separate Node.js backend/runner.
 
 ## Repository layout
 
 ```text
 shorehost/
-├── index.html          # GitHub Pages entry point; forwards to the dashboard
-├── robots.txt          # Search crawler rules for ShoreHost
-├── README.md           # Project overview and setup notes
-├── .gitignore          # Excludes local dependencies and secret files
-└── panel/
-    └── index.html     # ShoreHost responsive dashboard preview
+├── index.html
+├── panel/index.html          # GitHub Pages dashboard preview
+└── backend/
+    ├── package.json
+    ├── ecosystem.config.cjs  # PM2 configuration for the API
+    ├── src/server.js          # Backend health endpoint
+    ├── src/process-manager.js # PM2 bot process controls
+    └── README.md              # Backend setup and security notes
 ```
 
 ## Dashboard
 
-Open `panel/index.html` locally or use GitHub Pages:
-
 https://masonfreitasdev.github.io/shorehost/panel/
 
-Current UI includes project cards, an add-project modal, Node.js runtime display, demo activity/logs, and deployment buttons. These are frontend preview interactions only; no bot process is launched yet.
+GitHub Pages serves only the dashboard. It cannot execute Node.js bots, keep a process alive, or securely store bot tokens.
 
-## Backend still required
+## Automatic restarts with PM2
 
-GitHub Pages is static hosting and cannot run Node.js Discord bots. A separate backend/worker will be needed to:
-- Pull a selected Git repository and branch
-- Install dependencies and start the configured app
-- Start, stop, restart, and monitor processes
-- Return live status and logs
-- Store bot tokens and other environment secrets securely on the server
+The backend now includes PM2 integration. Bot processes started through `backend/src/process-manager.js` are configured to restart after unexpected exits, with a 3-second delay, exponential backoff, a five-restart limit, and a memory restart threshold. The ShoreHost API itself is also configured to be supervised by PM2.
 
-**Never commit Discord bot tokens, OAuth secrets, or `.env` files.** Normal bot hosting does not require an AI API key. Free backend providers may have sleep, usage, or uptime restrictions.
+See [backend/README.md](backend/README.md) for installation and run commands. The backend must be deployed to a persistent Node.js host; adding PM2 to this GitHub repository does not start it automatically.
 
-## Development
+## Security before public launch
 
-- Dashboard runtime display: Node.js 22 / npm
-- Frontend: HTML, CSS, and browser JavaScript
-- Backend: not connected yet
+The PM2 integration is a starter, not a secure public multi-tenant runner. PM2 is not a sandbox. Before running code from public users, isolate each project in its own container/runtime with resource limits, and add authentication, authorization, encrypted or host-managed secrets, and log redaction. Never commit Discord bot tokens, OAuth secrets, or `.env` files.
