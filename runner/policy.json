@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "status": "design-only",
+  "runtime": {
+    "image": "shorehost/node22-runtime",
+    "imageMustBePinnedByDigestInProduction": true,
+    "user": "10001:10001",
+    "workingDirectory": "/workspace",
+    "readOnlyRootFilesystem": true,
+    "networkMode": "none",
+    "restartPolicy": "no",
+    "init": true
+  },
+  "resources": {
+    "memoryBytes": 268435456,
+    "memorySwapBytes": 268435456,
+    "nanoCpus": 500000000,
+    "pidsLimit": 64,
+    "tmpfs": {
+      "/tmp": "rw,noexec,nosuid,nodev,size=16m"
+    }
+  },
+  "security": {
+    "privileged": false,
+    "capDrop": ["ALL"],
+    "securityOptions": ["no-new-privileges:true"],
+    "readOnlyRootFilesystem": true,
+    "hostPid": false,
+    "hostIpc": false,
+    "hostNetwork": false,
+    "devices": [],
+    "mountDockerSocket": false,
+    "mountHostPaths": false
+  },
+  "networking": {
+    "default": "deny",
+    "egressProxyRequiredBeforeBotNetworking": true,
+    "allowUnrestrictedEgress": false
+  },
+  "secrets": {
+    "injectAtRuntimeOnly": true,
+    "writeToImageLayers": false,
+    "writeToLogs": false,
+    "returnToBrowser": false
+  }
+}
